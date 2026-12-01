@@ -219,7 +219,6 @@
                 <!-- Optional -->
                 <xs:element ref="mobilitydcatap:intendedInformationService" minOccurs="0" maxOccurs="unbounded"/>
                 <xs:element ref="mobilitydcatap:assessmentResult" minOccurs="0" maxOccurs="1"/>
-                <xs:element ref="dqv:hasQualityAnnotation" minOccurs="0" maxOccurs="unbounded"/>
                 <xs:element ref="geodcatap:referenceSystem" minOccurs="0" maxOccurs="unbounded"/>
 
                 <!-- Profile / DCAT-AP-HVD -->
