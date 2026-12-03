@@ -525,7 +525,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-non-public-cardinalities.000133.title</title>
-    <rule context="//dcat:Dataset/geodcatap:custodian/*|//*[@rdf:about = //dcat:Dataset/geodcatap:custodian/@rdf:resource]|//dcat:Dataset/healthdcatap:hdab/*|//*[@rdf:about = //dcat:Dataset/healthdcatap:hdab/@rdf:resource]|//dcat:Dataset/healthdcatap:hdabCoordinator/*|//*[@rdf:about = //dcat:Dataset/healthdcatap:hdabCoordinator/@rdf:resource]">
+    <rule context="//dcat:Dataset/geodcatap:custodian/*[self::foaf:Agent]|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/geodcatap:custodian/@rdf:resource]|//dcat:Dataset/healthdcatap:hdab/*[self::foaf:Agent]|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/healthdcatap:hdab/@rdf:resource]|//dcat:Dataset/healthdcatap:hdabCoordinator/*[self::foaf:Agent]|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/healthdcatap:hdabCoordinator/@rdf:resource]">
       <assert test="count(cv:contactPoint) &lt;= 1">
         <value-of select="geonet:replacePlaceholders($loc/strings/healthdcat-ap-300-non-public-cardinalities.000134.assert, ('#occurrences'), (string(count(cv:contactPoint))))" />
       </assert>
@@ -536,7 +536,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-non-public-cardinalities.000136.title</title>
-    <rule context="//dcat:Dataset/geodcatap:custodian/*|//*[@rdf:about = //dcat:Dataset/geodcatap:custodian/@rdf:resource]|//dcat:Dataset/healthdcatap:hdab/*|//*[@rdf:about = //dcat:Dataset/healthdcatap:hdab/@rdf:resource]|//dcat:Dataset/healthdcatap:hdabCoordinator/*|//*[@rdf:about = //dcat:Dataset/healthdcatap:hdabCoordinator/@rdf:resource]">
+    <rule context="//dcat:Dataset/geodcatap:custodian/*[self::foaf:Agent]|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/geodcatap:custodian/@rdf:resource]|//dcat:Dataset/healthdcatap:hdab/*[self::foaf:Agent]|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/healthdcatap:hdab/@rdf:resource]|//dcat:Dataset/healthdcatap:hdabCoordinator/*[self::foaf:Agent]|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/healthdcatap:hdabCoordinator/@rdf:resource]">
       <assert test="count(cv:contactPoint) >= 1">
         <value-of select="geonet:replacePlaceholders($loc/strings/healthdcat-ap-300-non-public-cardinalities.000137.assert, ('#occurrences'), (string(count(cv:contactPoint))))" />
       </assert>

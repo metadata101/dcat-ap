@@ -327,25 +327,24 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000097.title</title>
-    <rule context="//csvw:Table/csvw:column">
-      <let name="resource" value="@rdf:resource" />
-      <let name="validClass" value="count(csvw:Column) = 1 or count((//csvw:Column)[@rdf:about = $resource]) = 1" />
-      <assert test="$validClass">$loc/strings/healthdcat-ap-300-public.000098.assert</assert>
-      <report test="$validClass">$loc/strings/healthdcat-ap-300-public.000099.report</report>
+    <rule context="//dcat:Dataset">
+      <let name="matches" value="(count(healthdcatap:hasVariables) >= 1 and count(healthdcatap:hasStructuredData[normalize-space(.) = ('true', '1')]) >= 1) or (count(healthdcatap:hasStructuredData[normalize-space(.) = ('false', '0')]) >= 1) or (count(healthdcatap:hasStructuredData) &lt;= 0)" />
+      <assert test="$matches">$loc/strings/healthdcat-ap-300-public.000098.assert</assert>
+      <report test="$matches">$loc/strings/healthdcat-ap-300-public.000099.report</report>
     </rule>
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000100.title</title>
-    <rule context="//dcat:DatasetSeries/dcatap:applicableLegislation">
-      <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
-      <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
-      <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000101.assert</assert>
-      <report test="$isIRI">$loc/strings/healthdcat-ap-300-public.000102.report</report>
+    <rule context="//csvw:Table/csvw:column">
+      <let name="resource" value="@rdf:resource" />
+      <let name="validClass" value="count(csvw:Column) = 1 or count((//csvw:Column)[@rdf:about = $resource]) = 1" />
+      <assert test="$validClass">$loc/strings/healthdcat-ap-300-public.000101.assert</assert>
+      <report test="$validClass">$loc/strings/healthdcat-ap-300-public.000102.report</report>
     </rule>
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000103.title</title>
-    <rule context="//dcat:Distribution/dcatap:availability">
+    <rule context="//dcat:DatasetSeries/dcatap:applicableLegislation">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000104.assert</assert>
@@ -354,7 +353,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000106.title</title>
-    <rule context="//dcat:Distribution/adms:status">
+    <rule context="//dcat:Distribution/dcatap:availability">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000107.assert</assert>
@@ -363,7 +362,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000109.title</title>
-    <rule context="//dcat:Distribution/dct:language">
+    <rule context="//dcat:Distribution/adms:status">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000110.assert</assert>
@@ -372,7 +371,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000112.title</title>
-    <rule context="//dcat:Distribution/dct:format">
+    <rule context="//dcat:Distribution/dct:language">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000113.assert</assert>
@@ -381,7 +380,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000115.title</title>
-    <rule context="//time:TemporalEntity/cv:frequency">
+    <rule context="//dcat:Distribution/dct:format">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000116.assert</assert>
@@ -390,7 +389,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000118.title</title>
-    <rule context="//dcat:Dataset/dpv:hasPersonalData">
+    <rule context="//time:TemporalEntity/cv:frequency">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000119.assert</assert>
@@ -399,26 +398,26 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000121.title</title>
-    <rule context="//dcat:Dataset/prov:wasGeneratedBy">
+    <rule context="//dcat:Dataset/dpv:hasPersonalData">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
-      <let name="isBlankNode" value="count(@rdf:resource) = 0 and count(@rdf:about) = 0" />
-      <assert test="$isIRI or $isBlankNode">$loc/strings/healthdcat-ap-300-public.000122.assert</assert>
-      <report test="$isIRI or $isBlankNode">$loc/strings/healthdcat-ap-300-public.000123.report</report>
+      <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000122.assert</assert>
+      <report test="$isIRI">$loc/strings/healthdcat-ap-300-public.000123.report</report>
     </rule>
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000124.title</title>
-    <rule context="//dcat:Dataset/healthdcatap:healthTheme">
+    <rule context="//dcat:Dataset/prov:wasGeneratedBy">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
-      <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000125.assert</assert>
-      <report test="$isIRI">$loc/strings/healthdcat-ap-300-public.000126.report</report>
+      <let name="isBlankNode" value="count(@rdf:resource) = 0 and count(@rdf:about) = 0" />
+      <assert test="$isIRI or $isBlankNode">$loc/strings/healthdcat-ap-300-public.000125.assert</assert>
+      <report test="$isIRI or $isBlankNode">$loc/strings/healthdcat-ap-300-public.000126.report</report>
     </rule>
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000127.title</title>
-    <rule context="//dcat:Dataset/dct:conformsTo">
+    <rule context="//dcat:Dataset/healthdcatap:healthTheme">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000128.assert</assert>
@@ -427,7 +426,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000130.title</title>
-    <rule context="//dcat:Dataset/healthdcatap:hasCodingSystem">
+    <rule context="//dcat:Dataset/dct:conformsTo">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000131.assert</assert>
@@ -436,7 +435,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000133.title</title>
-    <rule context="//dcat:Dataset/healthdcatap:healthCategory">
+    <rule context="//dcat:Dataset/healthdcatap:hasCodingSystem">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000134.assert</assert>
@@ -445,7 +444,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000136.title</title>
-    <rule context="//dcat:Dataset/dct:accessRights">
+    <rule context="//dcat:Dataset/healthdcatap:healthCategory">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000137.assert</assert>
@@ -454,24 +453,24 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000139.title</title>
-    <rule context="//dcat:Dataset">
-      <let name="hasValue" value="dcat:theme/skos:Concept/@rdf:about='http://publications.europa.eu/resource/authority/data-theme/HEAL'" />
-      <assert test="$hasValue">$loc/strings/healthdcat-ap-300-public.000140.assert</assert>
-      <report test="$hasValue">$loc/strings/healthdcat-ap-300-public.000141.report</report>
+    <rule context="//dcat:Dataset/dct:accessRights">
+      <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
+      <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
+      <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000140.assert</assert>
+      <report test="$isIRI">$loc/strings/healthdcat-ap-300-public.000141.report</report>
     </rule>
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000142.title</title>
-    <rule context="//dcat:Dataset/dcat:theme">
-      <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
-      <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
-      <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000143.assert</assert>
-      <report test="$isIRI">$loc/strings/healthdcat-ap-300-public.000144.report</report>
+    <rule context="//dcat:Dataset">
+      <let name="hasValue" value="dcat:theme/skos:Concept/@rdf:about='http://publications.europa.eu/resource/authority/data-theme/HEAL'" />
+      <assert test="$hasValue">$loc/strings/healthdcat-ap-300-public.000143.assert</assert>
+      <report test="$hasValue">$loc/strings/healthdcat-ap-300-public.000144.report</report>
     </rule>
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000145.title</title>
-    <rule context="//dcat:Dataset/dct:language">
+    <rule context="//dcat:Dataset/dcat:theme">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000146.assert</assert>
@@ -480,7 +479,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000148.title</title>
-    <rule context="//dcat:Dataset/dct:accrualPeriodicity">
+    <rule context="//dcat:Dataset/dct:language">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000149.assert</assert>
@@ -489,7 +488,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000151.title</title>
-    <rule context="//dcat:Distribution/dcatap:applicableLegislation">
+    <rule context="//dcat:Dataset/dct:accrualPeriodicity">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000152.assert</assert>
@@ -498,7 +497,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000154.title</title>
-    <rule context="//csvw:Column/csvw:propertyUrl">
+    <rule context="//dcat:Distribution/dcatap:applicableLegislation">
       <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
       <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
       <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000155.assert</assert>
@@ -507,15 +506,16 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000157.title</title>
-    <rule context="//csvw:Column/csvw:datatype">
-      <let name="isLiteral" value="normalize-space(.) != ''" />
-      <assert test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000158.assert</assert>
-      <report test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000159.report</report>
+    <rule context="//csvw:Column/csvw:propertyUrl">
+      <let name="resource" value="(@rdf:resource, */@rdf:about)[1]" />
+      <let name="isIRI" value="matches($resource, '^[a-zA-Z][a-zA-Z0-9.+-]*:\S+$')" />
+      <assert test="$isIRI">$loc/strings/healthdcat-ap-300-public.000158.assert</assert>
+      <report test="$isIRI">$loc/strings/healthdcat-ap-300-public.000159.report</report>
     </rule>
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000160.title</title>
-    <rule context="//csvw:Column/csvw:title">
+    <rule context="//csvw:Column/csvw:datatype">
       <let name="isLiteral" value="normalize-space(.) != ''" />
       <assert test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000161.assert</assert>
       <report test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000162.report</report>
@@ -523,7 +523,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000163.title</title>
-    <rule context="//csvw:Column/dct:description">
+    <rule context="//csvw:Column/csvw:title">
       <let name="isLiteral" value="normalize-space(.) != ''" />
       <assert test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000164.assert</assert>
       <report test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000165.report</report>
@@ -531,7 +531,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000166.title</title>
-    <rule context="//csvw:Column/csvw:name">
+    <rule context="//csvw:Column/dct:description">
       <let name="isLiteral" value="normalize-space(.) != ''" />
       <assert test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000167.assert</assert>
       <report test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000168.report</report>
@@ -539,10 +539,10 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000169.title</title>
-    <rule context="//dcat:Dataset">
-      <let name="matches" value="(count(healthdcatap:hasVariables) >= 1 and count(healthdcatap:hasStructuredData[normalize-space(.) = ('true', '1')]) >= 1) or (count(healthdcatap:hasStructuredData[normalize-space(.) = ('false', '0')]) >= 1) or (count(healthdcatap:hasStructuredData) &lt;= 0)" />
-      <assert test="$matches">$loc/strings/healthdcat-ap-300-public.000170.assert</assert>
-      <report test="$matches">$loc/strings/healthdcat-ap-300-public.000171.report</report>
+    <rule context="//csvw:Column/csvw:name">
+      <let name="isLiteral" value="normalize-space(.) != ''" />
+      <assert test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000170.assert</assert>
+      <report test="$isLiteral">$loc/strings/healthdcat-ap-300-public.000171.report</report>
     </rule>
   </pattern>
   <pattern>
@@ -783,7 +783,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-public.000250.title</title>
-    <rule context="//dcat:Dataset/geodcatap:custodian/*/cv:contactPoint|//*[@rdf:about = //dcat:Dataset/geodcatap:custodian/@rdf:resource]/cv:contactPoint|//dcat:Dataset/healthdcatap:hdab/*/cv:contactPoint|//*[@rdf:about = //dcat:Dataset/healthdcatap:hdab/@rdf:resource]/cv:contactPoint|//dcat:Dataset/healthdcatap:hdabCoordinator/*/cv:contactPoint|//*[@rdf:about = //dcat:Dataset/healthdcatap:hdabCoordinator/@rdf:resource]/cv:contactPoint">
+    <rule context="//dcat:Dataset/geodcatap:custodian/*[self::foaf:Agent]/cv:contactPoint|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/geodcatap:custodian/@rdf:resource]/cv:contactPoint|//dcat:Dataset/healthdcatap:hdab/*[self::foaf:Agent]/cv:contactPoint|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/healthdcatap:hdab/@rdf:resource]/cv:contactPoint|//dcat:Dataset/healthdcatap:hdabCoordinator/*[self::foaf:Agent]/cv:contactPoint|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/healthdcatap:hdabCoordinator/@rdf:resource]/cv:contactPoint">
       <let name="resource" value="@rdf:resource" />
       <let name="validClass" value="count(cv:ContactPoint) = 1 or count((//cv:ContactPoint)[@rdf:about = $resource]) = 1" />
       <assert test="$validClass">$loc/strings/healthdcat-ap-300-public.000251.assert</assert>
