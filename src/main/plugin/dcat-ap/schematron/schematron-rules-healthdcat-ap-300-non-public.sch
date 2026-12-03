@@ -811,7 +811,7 @@
   </pattern>
   <pattern>
     <title>$loc/strings/healthdcat-ap-300-non-public.000259.title</title>
-    <rule context="//dcat:Dataset/geodcatap:custodian/*/cv:contactPoint|//*[@rdf:about = //dcat:Dataset/geodcatap:custodian/@rdf:resource]/cv:contactPoint|//dcat:Dataset/healthdcatap:hdab/*/cv:contactPoint|//*[@rdf:about = //dcat:Dataset/healthdcatap:hdab/@rdf:resource]/cv:contactPoint|//dcat:Dataset/healthdcatap:hdabCoordinator/*/cv:contactPoint|//*[@rdf:about = //dcat:Dataset/healthdcatap:hdabCoordinator/@rdf:resource]/cv:contactPoint">
+    <rule context="//dcat:Dataset/geodcatap:custodian/*[self::foaf:Agent]/cv:contactPoint|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/geodcatap:custodian/@rdf:resource]/cv:contactPoint|//dcat:Dataset/healthdcatap:hdab/*[self::foaf:Agent]/cv:contactPoint|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/healthdcatap:hdab/@rdf:resource]/cv:contactPoint|//dcat:Dataset/healthdcatap:hdabCoordinator/*[self::foaf:Agent]/cv:contactPoint|//*[self::foaf:Agent][@rdf:about = //dcat:Dataset/healthdcatap:hdabCoordinator/@rdf:resource]/cv:contactPoint">
       <let name="resource" value="@rdf:resource" />
       <let name="validClass" value="count(cv:ContactPoint) = 1 or count((//cv:ContactPoint)[@rdf:about = $resource]) = 1" />
       <assert test="$validClass">$loc/strings/healthdcat-ap-300-non-public.000260.assert</assert>

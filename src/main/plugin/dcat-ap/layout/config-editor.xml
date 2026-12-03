@@ -585,6 +585,16 @@
         max="1"
         labelKey="dcat.addType"/>
     </for>
+    <for name="cv:contactPage" templateModeOnly="true" forceLabel="true" label="key">
+      <template>
+        <values>
+          <key label="key" xpath="@rdf:resource" tooltip="cv:contactPage" required="true"/>
+        </values>
+        <snippet>
+          <cv:contactPage rdf:resource="{{key}}"/>
+        </snippet>
+      </template>
+    </for>
   </fields>
 
   <!-- Complex fields. -->
@@ -746,6 +756,7 @@
       <name>healthdcatap:maxTypicalAge</name>
       <name>csvw:datatype</name>
       <name>cv:email</name>
+      <name>cv:ContactPoint</name>
       <name>cv:telephone</name>
       <name>dct:ProvenanceStatement</name>
       <name>dpv:hasPersonalData</name>
@@ -2512,8 +2523,9 @@
         <for name="csvw:table"/>
         <for name="csvw:column"/>
         <for name="cv:contactPoint"/>
-        <!--Optional elements
+        <for name="cv:contactPage"/>
         <for name="cv:email"/>
+        <!--Optional elements
         <for name="cv:telephone"/>
         -->
         <!--Unsupported optional elements
