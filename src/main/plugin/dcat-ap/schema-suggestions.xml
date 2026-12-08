@@ -54,6 +54,5 @@ xmlns:schema="http://schema.org/">
 
   <field name="cv:ContactPoint">
     <suggest name="cv:email"/>
-    <suggest name="cv:contactPage"/>
   </field>
 </fields>
